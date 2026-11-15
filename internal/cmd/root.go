@@ -51,11 +51,12 @@ func Execute() {
 	}
 	if len(os.Args) > 0 {
 		binName := strings.TrimSuffix(strings.ToLower(filepath.Base(os.Args[0])), ".exe")
-		if strings.Contains(binName, "passbolt") {
+		switch {
+		case strings.Contains(binName, "passbolt"):
 			rootCmd.Use = "passbolt"
-		} else if strings.Contains(binName, "pbolt") {
+		case strings.Contains(binName, "pbolt"):
 			rootCmd.Use = "pbolt"
-		} else {
+		default:
 			rootCmd.Use = "haspr"
 		}
 	}
